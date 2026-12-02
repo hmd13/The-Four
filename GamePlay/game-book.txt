@@ -1,0 +1,361 @@
+LES QUATRE (THE FOUR) - GAME BOOK
+=====================================================================
+Version: draft after the team meeting of 28 November 2026
+Base:    the original rules ("Les Quatre - Game Design Document v3.0"),
+         with the changes from the meeting "Reunion_28-11-2026".
+
+How to read this book
+- [CHANGED 28-11]  = rule changed at the 28-11-2026 meeting.
+- [TO CONFIRM]     = the meeting notes leave this open; the team decides.
+- Rules with no tag are unchanged from the original rules.
+- Each character also has its own file in characters-powers/, with
+  the team's opinions and a "Confirmed" field.
+- The Rules v2.0 changes tested in simulation (24-11-2026) are NOT in
+  this book: the team went back to the original rules.
+
+=====================================================================
+1. OVERVIEW
+=====================================================================
+
+Les Quatre (The Four) is a social deduction game for 16 players (20
+with Citizens). Four secret Houses of four fight for control of the
+last city after the Collapse. A game lasts about 60-90 minutes, with
+physical cards and a human narrator, or with the companion app
+(narrator mode or fully app-run).
+
+  Genre ........ Social deduction, teams against teams
+  Players ...... 16 standard, 20 extended (one Citizen per House)
+  Teams ........ 4 Houses x 4 roles: Chef, Oeil, Bouclier, Lame
+  Moderation ... Human narrator, app narrator mode, or full app
+  Win .......... Majority of living players, or last House standing
+  Length ....... about 60-90 min (6-8 day/night cycles)
+
+What makes it different: nobody except the Chef knows their own team.
+Every player hunts enemies and searches for hidden allies at the same
+time, and every public claim helps both.
+
+=====================================================================
+2. WORLD, HOUSES AND CLASSES
+=====================================================================
+
+The old world fell in the Collapse. Four Houses share the last walled
+city, and each wants to rule it alone. The Council meets every day to
+cast one of its own out of the walls; at night the Houses move in
+secret.
+
+  House (FR)                      Colour  Identity
+  The Archive (Les Archivistes)   Green   Keepers of the old knowledge
+  The Covenant (Le Pacte)         Blue    A faith risen from the ashes
+  The Citadel (La Citadelle)      Gold    Soldiers who hold the walls
+  The Nomads (Les Nomades)        Orange  Scavengers of the wasteland
+
+  Class (EN)        Classe (FR)  Job
+  Head              Chef         Knows the team, rallies it
+  Eye               Oeil         Gathers information
+  Shield            Bouclier     Protects
+  Blade             Lame         Attacks (traps, revenge)
+  Citizen (20p)     Citoyen      No power, one vote
+
+The full House x role table is in house-role-matrix.md.
+
+=====================================================================
+3. SETUP AND COMPONENTS
+=====================================================================
+
+Physical box
+- 16 role cards + 4 Citizen cards (identical card backs)
+- 20 seat number plaques (1-20)
+- Charge tokens (uses) and strike tokens for limited powers
+- Narrator pad: Vote Grid + Night Ledger sheets, trap tokens
+  (S = Schemer, Z = Zealot, T = Trapper)
+- Voting slates or number cards, so everyone shows a number at once
+- [CHANGED 28-11] No Arbiter card (the Arbiter is removed, see 7).
+
+Setup
+1. Seat everyone in a circle; place the number plaques clockwise from 1.
+2. Shuffle the role cards for the player count; deal one face down to
+   each player.
+3. Each player looks at their card in secret: they know their House
+   and role, nothing else.
+4. The narrator (or app) records who holds which card.
+5. [CHANGED 28-11] Chef protection option. Once the roles are dealt
+   and checked, the table chooses one option for this game:
+     a) Chefs can be attacked from Night 1, or
+     b) Chefs cannot be attacked on Night 1.
+   [TO CONFIRM] who chooses (narrator, vote, host) and whether the
+   option is announced to everyone.
+6. Play begins with Night 0.
+
+=====================================================================
+4. USES AND STRIKES
+=====================================================================
+
+[CHANGED 28-11] Limited powers now count two things:
+- USE:    a night on which the player activates the power.
+- STRIKE: a time the power actually takes effect (a protection that
+          blocks an attack, a trap that kills, a scan that reveals).
+
+A power is "validated" when it strikes. A power that is used but does
+not strike is used up only if its own text says so.
+
+Rules for every power
+- Powers are used at night, except where stated.
+- No self-targeting, except where a power says otherwise (Enforcer).
+- A power with several uses cannot target the same player two nights
+  in a row.
+- A power whose target is a member of its own House is not activated
+  (no effect, nothing spent) where its text says so (Schemer, Zealot,
+  Trapper).
+
+=====================================================================
+5. GAME FLOW
+=====================================================================
+
+Night 0 - the Chefs wake
+1. Everyone closes their eyes.
+2. Each Chef, in turn, is shown the seat numbers of their three
+   teammates. Teammates learn nothing.
+3. No other power can be used on Night 0.
+
+Night (from Night 1)
+1. Everyone closes their eyes (in the app, everyone taps their phone
+   for the same time; players with nothing to do get a dummy screen).
+2. Players with powers act in secret. The Chef may Summon one
+   teammate.
+3. If a House has its Revenge this night, it happens now (see 8).
+4. Everything resolves in the night resolution order (see 10).
+
+Day
+1. Morning report: every death since the last report, with role,
+   House and cause.
+2. Win check.
+3. Speaking round. [CHANGED 28-11] With no Arbiter, the narrator or
+   app draws the first speaker and the direction at random.
+   [TO CONFIRM] Each living player gets X seconds (20-45 s) and may
+   pass.
+4. Open debate (optional, 0-3 min, set before the game).
+5. Vote: everyone shows a seat number at the same time.
+6. Execution: the most-voted player is cast out; role, House and cause
+   are revealed. Ties: see 7.
+7. Win check. Then Night.
+
+=====================================================================
+6. WINNING
+=====================================================================
+
+A House wins the moment it holds a strict majority of the living
+players, or is the last House with living members.
+- Majority: more than half of the living players (3 of 5, 4 of 7,
+  5 of 9).
+- Last House standing: every other House has no living member.
+- The win check runs after every death (morning report and execution).
+- Dead players win or lose with their House.
+- 2nd, 3rd and 4th places (profiles, stats) follow the order in which
+  Houses were eliminated.
+
+=====================================================================
+7. VOTING
+=====================================================================
+
+- On "3, 2, 1", each living player shows the seat number of the player
+  they vote against. Voting is mandatory; no voting for yourself.
+- The most-voted player is executed (cause: Vote).
+- Counsel protection: see the Counsel (11).
+- [CHANGED 28-11] Ties: the Arbiter is removed.
+    1. Re-vote: every living player votes again, only for one of the
+       tied players.
+    2. Still tied: one of the players still tied is drawn at random
+       (narrator draws a number, or the app).
+  [TO CONFIRM] whether Schemer and Zealot traps check the first vote
+  or the re-vote.
+
+=====================================================================
+8. REVENGE (VENDETTA)
+=====================================================================
+
+[CHANGED 28-11] Replaces the original Vendetta (which triggered on a
+House's first death).
+
+- When: from Night 3 only.
+- Who: the House with the fewest living members.
+- How: always an attack, carried out by the House's attacker (Lame).
+  The Chef names two living players; the Lame picks one, who is
+  attacked (cause: Revenge).
+- An attack can be blocked by protections (Healer, Smuggler, Enforcer,
+  Gatekeeper; see 10).
+
+[TO CONFIRM]
+- If several Houses are tied for the fewest members, do they all get a
+  Revenge, or none?
+- Once per House per game, or every night the House is the smallest?
+- If the Lame is dead, is there no Revenge, or does the Chef attack?
+- If the Chef is dead, does the Lame pick alone?
+
+=====================================================================
+9. ATTACKS
+=====================================================================
+
+An ATTACK is any attempt to kill a player at night:
+- a Revenge,
+- a Trapper trap that fires.
+Schemer and Zealot deaths come from the vote and happen at dawn.
+[TO CONFIRM] whether night protections (Healer, Smuggler, Enforcer)
+also block Schemer and Zealot deaths.
+
+=====================================================================
+10. NIGHT RESOLUTION ORDER
+=====================================================================
+
+[CHANGED 28-11] Updated for the new powers (Lockdown and Tripwire are
+replaced). An earlier step always wins over a later one.
+
+ 1. Trapper trap is placed. A trap on a Nomad is not active.
+ 2. Gatekeeper: the chosen enemy House's attacker cannot attack any
+    Citadel member tonight.
+ 3. Summons (Chefs). Never blocked.
+ 4. Protections are set: Enforcer (1-2 players), Healer (whole
+    Covenant), Smuggler (whole Nomads).
+ 5. Revenge attacks. For each attack, check in order:
+      a. Attacker's House is banned by the Gatekeeper and the target
+         is Citadel -> attack blocked (Gatekeeper strike).
+      b. Target protected by the Enforcer -> attack blocked (Enforcer
+         power used up).
+      c. Target's House protected by the Healer or the Smuggler ->
+         attack blocked (one strike spent).
+      d. Otherwise the target dies at dawn.
+ 6. Marks (Schemer, Zealot) are placed for tomorrow's vote. A mark on
+    the House's own member is not activated.
+ 7. Scans (Cryptographer, Visionary, Auditor, Shadow).
+ 8. Trapper kills: a trapped player dies only if the power they used
+    tonight was validated (it actually struck). Same protection checks
+    as step 5 (b, c).
+ 9. Dawn: night deaths and yesterday's Schemer/Zealot victims are
+    announced.
+
+[TO CONFIRM] Does a trapped player's validated power still take effect
+before they die (the original rule cancelled it)?
+
+Day trap check (after the execution)
+- Schemer mark: did any Archive member vote for the marked player?
+- Zealot trap: did the trapped player vote against a Covenant member?
+- A trap that fires kills at the next dawn (cause: Trap).
+
+=====================================================================
+11. ROLES AND POWERS
+=====================================================================
+
+Each role exists once. "Uses / strikes" is the current proposal; the
+final numbers go in each character's file once confirmed.
+
+All Chefs (Grandmaster, Prophet, Marshal, Captain) - unchanged
+- Know their three teammates from Night 0.
+- Summon: each night, may secretly reveal themselves to one teammate.
+- Name the two Revenge targets.
+
+THE ARCHIVE (green)
+- Grandmaster (Chef): Chef powers.
+- Cryptographer (Oeil): learns one player's exact House. 2 uses.
+- Counsel / Counselor (Bouclier) [CHANGED 28-11]: protects the Archive
+  from the vote. When an Archive member would be executed, the next
+  most-voted player is executed instead. 2-3 strikes.
+  [TO CONFIRM] uses, and how many times per day it can strike.
+- Schemer (Lame) [CHANGED 28-11]: marks one player per night. If any
+  Archive member votes for them the next day, they die at the
+  following dawn. Used up once it strikes. A mark on an Archive member
+  is not activated.
+
+THE COVENANT (blue)
+- Prophet (Chef): Chef powers.
+- Visionary (Oeil): learns one player's class. 2 uses.
+- Healer (Bouclier) [CHANGED 28-11]: on one night, protects the whole
+  Covenant from every night attack. 1 use, 2-3 strikes (attacks
+  blocked).
+- Zealot (Lame) [CHANGED 28-11]: traps one player per night. If they
+  vote against a Covenant member the next day, they die at the
+  following dawn. Used up once it strikes. A trap on a Covenant member
+  is not activated.
+
+THE CITADEL (gold)
+- Marshal (Chef): Chef powers.
+- Auditor (Oeil) [CHANGED 28-11]: picks two players and learns whether
+  they are in the same House. When they are, the Auditor also learns
+  more: [TO CONFIRM] option 1 the whole House, or option 2 the exact
+  cards of both players. X uses, Y strikes [TO CONFIRM].
+- Gatekeeper (Bouclier) [CHANGED 28-11]: chooses an enemy House (by
+  pointing at one of its players); that House's attacker cannot attack
+  any Citadel member that night. Spent when it blocks an attack. 2-3
+  strikes maximum.
+- Enforcer (Lame) [CHANGED 28-11]: chooses one or two players to
+  protect, and may choose himself. The first time one of them is
+  protected from an attack, the power is gone (only one player is
+  ever saved). [TO CONFIRM] whether the attacker still dies (the
+  original counter-attack).
+
+THE NOMADS (orange)
+- Captain (Chef): Chef powers.
+- Shadow (Oeil) [CHANGED 28-11]: learns whether one player is a Chef.
+  If yes, also learns the nearest player sitting to that Chef's right.
+  X uses, Y strikes [TO CONFIRM]. [TO CONFIRM] the nearest player of
+  any House, or the nearest member of the Chef's House?
+- Smuggler (Bouclier) [CHANGED 28-11]: on one night, protects the
+  whole Nomads House, but only the first protection counts: if several
+  attacks hit the same player, only the first is blocked; if two
+  Nomads are attacked, only the strongest attack is blocked. The
+  Smuggler learns who attacked. 1 use, 2-3 strikes.
+  [TO CONFIRM] what "strongest attack" means (night order? Revenge
+  before trap?).
+- Trapper (Lame) [CHANGED 28-11]: traps one player. The trap kills
+  only if that player's power is validated tonight. A trap on a Nomad
+  is not active. 2 uses.
+
+CITIZEN (20 players only): no power, one vote.
+
+=====================================================================
+12. DEATH AND MORNING REPORT
+=====================================================================
+
+Every death is announced with role, House and cause.
+  Vote ....... the Council executed them
+  Revenge .... the smallest House attacked them
+  Trap ....... they voted for/against the wrong player (Schemer,
+               Zealot), or their power struck while trapped (Trapper)
+- Eliminated players are out for good: silent, no vote.
+- Blocked attacks and failed powers are never announced; only the
+  players involved learn anything (e.g. the Smuggler learns who
+  attacked).
+[TO CONFIRM] Is "Counter-attack" still a cause of death (depends on
+the Enforcer)?
+
+=====================================================================
+13. NARRATOR, APP AND PLAYER COUNTS
+=====================================================================
+
+- Narrator calls every role every night, even dead or out of uses, and
+  waits the same few seconds, so silence reveals nothing.
+- App modes: narrator mode (one device, MVP), table mode (one phone
+  per player, MVP), online mode (later).
+- 16 players: 4 per House, majority at start 9.
+- 20 players: 5 per House (with a Citizen), majority at start 11.
+
+=====================================================================
+14. OPEN QUESTIONS FROM THE MEETING
+=====================================================================
+
+1. What exactly does the narrator say in the morning report, so the
+   table has something to talk about?
+2. How does narration mode work in the application?
+3. Shadow: the power was marked "??" before the new proposal; confirm
+   the new version and its numbers (X uses, Y strikes).
+4. Auditor: option 1 (whole House) or option 2 (exact cards); X uses,
+   Y strikes.
+5. All "2-3 strikes": choose 2 or 3 for Healer, Smuggler, Gatekeeper
+   and Counsel.
+6. Enforcer: does the attacker still die?
+7. Revenge: ties for smallest House, once or repeated, Lame dead.
+8. Chef protection on Night 1: who chooses.
+9. Do night protections also block Schemer/Zealot deaths?
+10. Trapper: does the trapped player's validated power still take
+    effect?
+
+Every [TO CONFIRM] item should be re-tested in the simulator once it
+is decided.
