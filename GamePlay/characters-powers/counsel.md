@@ -18,6 +18,13 @@ Protects the Archive from the vote: when an Archive member would be executed, th
 - **Original rule:** One chosen player cannot be executed by the next day's vote; kept if that player was not the most voted. 1 charge.
 - **Meeting note (28-11-2026):** Counselor: choose to protect the teammates from being voted (2 / 3 strikes).
 
+## Suggested use / strike (Claude, for team review)
+
+- **Suggested uses:** 3
+- **Suggested strikes:** 2 (a strike only when it saves an Archive member)
+- **Logic:** A use that protects nobody is not spent, which lets the Counsel wait for the vote. Two strikes matches the meeting's 2-3 range at the low end.
+- **Status:** Suggestion only. Not validated by the team.
+
 ## Team opinions
 
 | | Power use | Power strike |

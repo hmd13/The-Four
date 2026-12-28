@@ -16,6 +16,13 @@ Choose a player at night: learn their exact House.
 
 - **Current proposal (uses / strikes):** 2 uses (each use strikes)
 
+## Suggested use / strike (Claude, for team review)
+
+- **Suggested uses:** 2
+- **Suggested strikes:** 2 (each scan is a strike)
+- **Logic:** A scan always works, so every use is a strike. Two uses keeps it a late-game reveal instead of a free House check each night.
+- **Status:** Suggestion only. Not validated by the team.
+
 ## Team opinions
 
 | | Power use | Power strike |
