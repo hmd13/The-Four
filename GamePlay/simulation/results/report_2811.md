@@ -9,27 +9,27 @@ Rules: `GamePlay/game-book.txt`. Uses and strikes: the suggestions in `GamePlay/
 
 Target from the earlier balance work: about 25% per House (within 5 points).
 
-| House | default | revenge_ties_none | chef_night1_safe | counsel_1_strike | counsel_off |
-|---|---|---|---|---|---|
-| Archive | 42.3% | 48.0% | 42.4% | 33.1% | 24.5% |
-| Covenant | 20.1% | 17.8% | 20.1% | 23.6% | 25.9% |
-| Citadel | 18.0% | 16.7% | 17.9% | 20.9% | 23.8% |
-| Nomads | 18.4% | 17.5% | 18.4% | 21.0% | 24.3% |
-| No winner after 60 cycles | 1.2% | 0.0% | 1.2% | 1.5% | 1.5% |
+| House | default | revenge_ties_none | chef_night1_safe | counsel_1_strike | counsel_off | counsel_shield |
+|---|---|---|---|---|---|---|
+| Archive | 42.3% | 48.0% | 42.4% | 33.1% | 24.5% | 23.9% |
+| Covenant | 20.1% | 17.8% | 20.1% | 23.6% | 25.9% | 25.2% |
+| Citadel | 18.0% | 16.7% | 17.9% | 20.9% | 23.8% | 24.6% |
+| Nomads | 18.4% | 17.5% | 18.4% | 21.0% | 24.3% | 24.7% |
+| No winner after 60 cycles | 1.2% | 0.0% | 1.2% | 1.5% | 1.5% | 1.6% |
 
 Default: highest minus lowest House = 24.3 points.
 
-Counsel is the main driver of the Archive lead. With Counsel switched off (`counsel_off`), the Houses fall close to 25% each. This is the first thing to decide before the balance is tested again.
+The `default` column uses the **old** Counsel rule (obsolete): Archive wins 42.3%. The `counsel_shield` column uses the **new** rule, where Counsel shields one chosen player each night. There the highest and lowest House are 1.3 points apart.
 
 ## 2. How games end
 
-| Measure | default | revenge_ties_none | chef_night1_safe | counsel_1_strike | counsel_off |
-|---|---|---|---|---|---|
-| Cycles, mean | 8.79 | 10.58 | 8.82 | 8.98 | 9.07 |
-| Cycles, median | 9 | 11 | 9 | 9 | 9 |
-| Won by majority | 58.1% | 67.3% | 58.1% | 53.2% | 51.3% |
-| Won by last house | 40.7% | 32.7% | 40.6% | 45.3% | 47.2% |
-| Won by draw | 1.2% | 0.0% | 1.2% | 1.5% | 1.5% |
+| Measure | default | revenge_ties_none | chef_night1_safe | counsel_1_strike | counsel_off | counsel_shield |
+|---|---|---|---|---|---|---|
+| Cycles, mean | 8.79 | 10.58 | 8.82 | 8.98 | 9.07 | 9.10 |
+| Cycles, median | 9 | 11 | 9 | 9 | 9 | 9 |
+| Won by majority | 58.1% | 67.3% | 58.1% | 53.2% | 51.3% | 51.8% |
+| Won by last house | 40.7% | 32.7% | 40.6% | 45.3% | 47.2% | 46.6% |
+| Won by draw | 1.2% | 0.0% | 1.2% | 1.5% | 1.5% | 1.6% |
 
 ## 3. Deaths and events per game (default)
 
@@ -80,11 +80,12 @@ Counsel is the main driver of the Archive lead. With Counsel switched off (`coun
 
 | Name | Setting |
 |---|---|
-| default | Revenge for every tied smallest House. Chefs can be attacked on Night 1. |
+| default | OBSOLETE: old Counsel rule (saves an Archive member by swapping in the next most-voted player). Revenge for every tied smallest House. Chefs can be attacked on Night 1. |
 | revenge_ties_none | Revenge does not apply when Houses tie for the fewest members. |
 | chef_night1_safe | Chefs cannot be attacked on Night 1. |
 | counsel_1_strike | Counsel has 3 uses and 1 strike (suggested: 2). |
 | counsel_off | Counsel never acts. Used to find which power drives the Archive result. |
+| counsel_shield | CURRENT: Counsel names one living player each night. That player is spared from the next vote, and the next most-voted player is executed instead. 3 uses, 2 strikes. |
 
 ## 6. Assumptions this run makes
 
@@ -101,7 +102,8 @@ These are the choices the simulator makes where the book is open. Each one is a 
 - Protections do not block Schemer or Zealot deaths (those come from the vote).
 - Schemer and Zealot marks are checked at the next vote, and the death comes at the following dawn.
 - Ties at the vote: a re-vote among the tied players, then a random draw among those still tied.
-- Counsel: when an Archive member is executed, the next most-voted player (from the first vote) is executed instead.
+- Counsel (current, `counsel_shield`): each night Counsel names one living player, chosen at random here. If that player is the top vote the next day, they are spared and the next most-voted player (from the first vote) is executed instead. Each night Counsel names someone uses a use; each save uses a strike. A real Counsel who chooses well would save more often than this random model.
+- Counsel (old, `default`): when an Archive member is executed, the next most-voted player is executed instead. This needs Counsel to know which players are Archive members, which the book does not allow. Obsolete.
 - The game is for 16 players. A game with no winner after 60 cycles counts as a draw.
 
 ## 7. Open items from the book

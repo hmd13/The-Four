@@ -661,6 +661,139 @@
           "struck_pct_games": 23.54
         }
       }
+    },
+    "counsel_shield": {
+      "games": 10000,
+      "win_pct": {
+        "Archive": 23.92,
+        "Covenant": 25.18,
+        "Citadel": 24.6,
+        "Nomads": 24.69
+      },
+      "draw_pct": 1.61,
+      "win_type_pct": {
+        "majority": 51.75,
+        "last house": 46.64,
+        "draw": 1.61
+      },
+      "cycles_mean": 9.0991,
+      "cycles_median": 9.0,
+      "deaths_per_game": {
+        "vote": 8.8249,
+        "trap": 0.8592,
+        "revenge": 3.7335
+      },
+      "events_per_game": {
+        "Trapper:act": 1.3828,
+        "Gatekeeper:act": 1.2725,
+        "Grandmaster:act": 2.7898,
+        "Grandmaster:strike": 2.7898,
+        "Captain:act": 2.877,
+        "Captain:strike": 2.877,
+        "Counsel:act": 2.797,
+        "Zealot:act": 1.7374,
+        "Counsel:strike": 0.1797,
+        "counsel_save": 0.1797,
+        "Schemer:act": 1.7956,
+        "Schemer:strike": 0.2928,
+        "schemer_fire": 0.2928,
+        "Prophet:act": 2.8783,
+        "Prophet:strike": 2.8783,
+        "Marshal:act": 2.7756,
+        "Marshal:strike": 2.7756,
+        "Smuggler:act": 0.7872,
+        "revenge_attack": 4.3594,
+        "block:smuggler": 0.0639,
+        "Smuggler:strike": 0.0639,
+        "Visionary:act": 1.4935,
+        "Visionary:strike": 1.4935,
+        "Auditor:act": 1.6385,
+        "revote": 3.8887,
+        "tie_random": 1.0219,
+        "Cryptographer:act": 1.485,
+        "Cryptographer:strike": 1.485,
+        "Healer:act": 0.7996,
+        "Shadow:act": 1.5394,
+        "Enforcer:act": 1.5063,
+        "Shadow:strike": 0.4057,
+        "block:enforcer": 0.2694,
+        "Enforcer:strike": 0.2694,
+        "Auditor:strike": 0.3194,
+        "Trapper:strike": 0.2367,
+        "trap_kill": 0.2367,
+        "block:gatekeeper": 0.0751,
+        "Gatekeeper:strike": 0.0751,
+        "Zealot:strike": 0.3505,
+        "zealot_fire": 0.3505,
+        "block:healer": 0.0871,
+        "Healer:strike": 0.0871
+      },
+      "roles": {
+        "Grandmaster": {
+          "act_per_game": 2.7898,
+          "struck_pct_games": 91.96
+        },
+        "Cryptographer": {
+          "act_per_game": 1.485,
+          "struck_pct_games": 86.9
+        },
+        "Counsel": {
+          "act_per_game": 2.797,
+          "struck_pct_games": 16.79
+        },
+        "Schemer": {
+          "act_per_game": 1.7956,
+          "struck_pct_games": 29.28
+        },
+        "Prophet": {
+          "act_per_game": 2.8783,
+          "struck_pct_games": 92.41
+        },
+        "Visionary": {
+          "act_per_game": 1.4935,
+          "struck_pct_games": 87.3
+        },
+        "Healer": {
+          "act_per_game": 0.7996,
+          "struck_pct_games": 7.98
+        },
+        "Zealot": {
+          "act_per_game": 1.7374,
+          "struck_pct_games": 35.05
+        },
+        "Marshal": {
+          "act_per_game": 2.7756,
+          "struck_pct_games": 91.91
+        },
+        "Auditor": {
+          "act_per_game": 1.6385,
+          "struck_pct_games": 31.94
+        },
+        "Gatekeeper": {
+          "act_per_game": 1.2725,
+          "struck_pct_games": 7.25
+        },
+        "Enforcer": {
+          "act_per_game": 1.5063,
+          "struck_pct_games": 26.94
+        },
+        "Captain": {
+          "act_per_game": 2.877,
+          "struck_pct_games": 92.2
+        },
+        "Shadow": {
+          "act_per_game": 1.5394,
+          "struck_pct_games": 40.57
+        },
+        "Smuggler": {
+          "act_per_game": 0.7872,
+          "struck_pct_games": 6.39
+        },
+        "Trapper": {
+          "act_per_game": 1.3828,
+          "struck_pct_games": 23.67
+        }
+      }
     }
   }
 }

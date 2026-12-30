@@ -56,14 +56,19 @@ class Config:
     chef_night1_safe: bool = False
     # Replaces (uses, strikes) for the named roles. Used only for sensitivity runs.
     power_overrides: dict = field(default_factory=dict)
+    # Counsel save rule. "always": default. "no_archive_swap": the save only happens
+    # if the replacement is not an Archive member. "margin1": the save only happens
+    # if the executed member led the replacement by at most one vote.
+    counsel_rule: str = "always"   # "shield": Counsel names one player each night (see execute)
 
 
 CONFIGS = {
-    "default": Config(),
+    "default": Config(),  # old Counsel rule (obsolete, kept for comparison)
     "revenge_ties_none": Config(revenge_ties="none"),
     "chef_night1_safe": Config(chef_night1_safe=True),
     "counsel_1_strike": Config(power_overrides={"Counsel": (3, 1)}),
     "counsel_off": Config(power_overrides={"Counsel": (0, 0)}),
+    "counsel_shield": Config(counsel_rule="shield", power_overrides={"Counsel": (3, 2)}),
 }
 
 
@@ -95,6 +100,7 @@ class Game:
         self.pending = []        # (pid, cause) deaths scheduled for the next dawn
         self.stats = Counter()
         self.causes = Counter()
+        self.shield = None
         self.night_no = 0
         self.cycle = 0
         self._reset_night()
@@ -236,6 +242,13 @@ class Game:
                 self.act(s)
                 self.smuggler_on = True
 
+        # Counsel shield (test rule): Counsel names one player, who is spared from the next vote.
+        if self.cfg.counsel_rule == "shield" and c.get("shield") is not None:
+            cn = self.by["Counsel"]
+            if self.ready(cn) and self.players[c["shield"]].alive:
+                self.act(cn)
+                self.shield = c["shield"]
+
         # 5. Revenge: the House's Lame attacks the Chef's chosen target (if the Lame is alive).
         for h in self.revenge_houses(n):
             if not self.member(h, "Lame").alive:
@@ -322,18 +335,34 @@ class Game:
         votes maps each voter to the player they voted against."""
         tally = Counter(votes.values())
         chosen = self._decide(tally)
+        saved = False
+
+        if self.cfg.counsel_rule == "shield":
+            shield, self.shield = self.shield, None
+            cn = self.by["Counsel"]
+            ranked = [p for p in tally if p != chosen]
+            if shield is not None and chosen == shield and self.has_strikes(cn) and ranked:
+                top = max(tally[p] for p in ranked)
+                save = self.rng.choice([p for p in ranked if tally[p] == top])
+                self.strike(cn)
+                self.stats["counsel_save"] += 1
+                chosen = save
+                saved = True
 
         # Counsel: if an Archive member would be executed, the next most-voted player is executed instead.
-        if self.players[chosen].house == ARCHIVE:
+        if self.cfg.counsel_rule != "shield" and self.players[chosen].house == ARCHIVE:
             counsel = self.by["Counsel"]
             ranked = [p for p in tally if p != chosen]
             if self.ready(counsel) and ranked:
                 top = max(tally[p] for p in ranked)
                 save = self.rng.choice([p for p in ranked if tally[p] == top])
-                self.act(counsel)
-                self.strike(counsel)
-                self.stats["counsel_save"] += 1
-                chosen = save
+                if self._counsel_allows(chosen, save, tally):
+                    self.act(counsel)
+                    self.strike(counsel)
+                    self.stats["counsel_save"] += 1
+                    chosen = save
+                    saved = True
+
 
         self.kill(self.players[chosen], "vote")
 
@@ -355,6 +384,14 @@ class Game:
                     self.pending.append((mt, "trap"))
                     self.stats["zealot_fire"] += 1
         self.marks = {}
+
+    def _counsel_allows(self, chosen, save, tally):
+        rule = self.cfg.counsel_rule
+        if rule == "no_archive_swap":
+            return self.players[save].house != ARCHIVE
+        if rule == "margin1":
+            return tally[chosen] - tally[save] <= 1
+        return True
 
     def day(self):
         alive = [p.pid for p in self.living()]
@@ -439,6 +476,11 @@ def policy(g, n):
             rev[h] = rng.choice(names)
     c["revenge"] = rev
 
+    if g.cfg.counsel_rule == "shield":
+        cn = g.by["Counsel"]
+        if g.ready(cn) and alive:
+            c["shield"] = rng.choice(alive)
+
     for key, role in (("schemer", "Schemer"), ("zealot", "Zealot")):
         p = g.by[role]
         others = [x for x in alive if x != p.pid]
@@ -514,8 +556,9 @@ def build_report(summ, games):
     add("")
     add(f"Default: highest minus lowest House = {gap:.1f} points.")
     add("")
-    add("Counsel is the main driver of the Archive lead. With Counsel switched off (`counsel_off`), the Houses "
-        "fall close to 25% each. This is the first thing to decide before the balance is tested again.")
+    add(f"The `default` column uses the **old** Counsel rule (obsolete): Archive wins {d['win_pct']['Archive']:.1f}%. "
+        f"The `counsel_shield` column uses the **new** rule, where Counsel shields one chosen player each night. "
+        f"There the highest and lowest House are {max(summ['counsel_shield']['win_pct'].values()) - min(summ['counsel_shield']['win_pct'].values()):.1f} points apart.")
     add("")
     add("## 2. How games end")
     add("")
@@ -556,11 +599,12 @@ def build_report(summ, games):
     add("")
     add("| Name | Setting |")
     add("|---|---|")
-    add("| default | Revenge for every tied smallest House. Chefs can be attacked on Night 1. |")
+    add("| default | OBSOLETE: old Counsel rule (saves an Archive member by swapping in the next most-voted player). Revenge for every tied smallest House. Chefs can be attacked on Night 1. |")
     add("| revenge_ties_none | Revenge does not apply when Houses tie for the fewest members. |")
     add("| chef_night1_safe | Chefs cannot be attacked on Night 1. |")
     add("| counsel_1_strike | Counsel has 3 uses and 1 strike (suggested: 2). |")
     add("| counsel_off | Counsel never acts. Used to find which power drives the Archive result. |")
+    add("| counsel_shield | CURRENT: Counsel names one living player each night. That player is spared from the next vote, and the next most-voted player is executed instead. 3 uses, 2 strikes. |")
     add("")
     add("## 6. Assumptions this run makes")
     add("")
@@ -585,7 +629,12 @@ def build_report(summ, games):
     add("- Protections do not block Schemer or Zealot deaths (those come from the vote).")
     add("- Schemer and Zealot marks are checked at the next vote, and the death comes at the following dawn.")
     add("- Ties at the vote: a re-vote among the tied players, then a random draw among those still tied.")
-    add("- Counsel: when an Archive member is executed, the next most-voted player (from the first vote) is executed instead.")
+    add("- Counsel (current, `counsel_shield`): each night Counsel names one living player, chosen at random here. "
+        "If that player is the top vote the next day, they are spared and the next most-voted player (from the first vote) "
+        "is executed instead. Each night Counsel names someone uses a use; each save uses a strike. A real Counsel who "
+        "chooses well would save more often than this random model.")
+    add("- Counsel (old, `default`): when an Archive member is executed, the next most-voted player is executed instead. "
+        "This needs Counsel to know which players are Archive members, which the book does not allow. Obsolete.")
     add("- The game is for 16 players. A game with no winner after 60 cycles counts as a draw.")
     add("")
     add("## 7. Open items from the book")
