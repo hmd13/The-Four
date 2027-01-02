@@ -255,10 +255,17 @@ All Chefs (Grandmaster, Prophet, Marshal, Captain) - unchanged
 THE ARCHIVE (green)
 - Grandmaster (Chef): Chef powers.
 - Cryptographer (Oeil): learns one player's exact House. 2 uses.
-- Counsel / Counselor (Bouclier) [CHANGED 28-11]: protects the Archive
-  from the vote. When an Archive member would be executed, the next
-  most-voted player is executed instead. 2-3 strikes.
-  [TO CONFIRM] uses, and how many times per day it can strike.
+- Counsel / Counselor (Bouclier) [CHANGED Dec 2026]: each night, names
+  one living player (any player). That player is spared from the next
+  day's vote, and the next most-voted player is executed instead.
+  Suggested: 3 uses (one per night Counsel names someone), 2 strikes
+  (one per save).
+  [TO CONFIRM] whether the shield is chosen every night, and whether
+  Counsel can shield itself.
+  OBSOLETE (replaced above, kept for history): protected the Archive
+  from the vote; when an Archive member would be executed, the next
+  most-voted player was executed instead. This needed Counsel to know
+  the Archive members, which the book does not allow.
 - Schemer (Lame) [CHANGED 28-11]: marks one player per night. If any
   Archive member votes for them the next day, they die at the
   following dawn. Used up once it strikes. A mark on an Archive member
